@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Untuk Kamu</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      :root {
+        --bg: #f4f0eb;
+        --paper: #fffdfb;
+        --ink: #4a4038;
+        --mt: rgba(74, 64, 56, 0.55);
+        --rose: #b98a7d;
+        --rose-deep: #95695d;
+        --gold: #c9a063;
+        --line: #e4d9d0;
+        --shadow: rgba(74, 64, 56, 0.1);
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Jost", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        overflow-x: hidden;
+        line-height: 1.75;
+      }
+      ::selection {
+        background: var(--rose);
+        color: #fff;
+      }
+
+      /* ── DUST PARTICLES ── */
+      #dust {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 1;
+        overflow: hidden;
+      }
+      .mote {
+        position: absolute;
+        top: -4%;
+        border-radius: 50%;
+        background: var(--rose);
+        opacity: 0;
+        animation: drift linear infinite;
+      }
+      @keyframes drift {
+        0% {
+          transform: translateY(0) translateX(0);
+          opacity: 0;
+        }
+        10% {
+          opacity: 0.35;
+        }
+        90% {
+          opacity: 0.2;
+        }
+        100% {
+          transform: translateY(104vh) translateX(-30px);
+          opacity: 0;
+        }
+      }
+
+      /* ── HERO ── */
+      #hero {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 2rem;
+        position: relative;
+        z-index: 2;
+      }
+      .eyebrow {
+        font-size: 0.7rem;
+        letter-spacing: 0.32em;
+        text-transform: uppercase;
+        color: var(--rose-deep);
+        margin-bottom: 1.2rem;
+        opacity: 0;
+        animation: fadeUp 0.9s ease 0.2s forwards;
+      }
+      .hero-title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(2.4rem, 7.5vw, 4.2rem);
+        font-weight: 500;
+        font-style: italic;
+        color: var(--rose-deep);
+        margin-bottom: 0.8rem;
+        opacity: 0;
+        animation: fadeUp 0.9s ease 0.4s forwards;
+      }
+      .hero-sub {
+        font-size: 0.92rem;
+        color: var(--ink);
+        opacity: 0.65;
+        max-width: 400px;
+        margin-bottom: 3rem;
+        opacity: 0;
+        animation: fadeUp 0.9s ease 0.6s forwards;
+      }
+      #open-btn {
+        opacity: 0;
+        animation: fadeUp 0.9s ease 0.8s forwards;
+        background: transparent;
+        border: 1px solid var(--rose);
+        color: var(--rose-deep);
+        font-family: "Jost", sans-serif;
+        font-size: 0.82rem;
+        letter-spacing: 0.08em;
+        padding: 0.85rem 2rem;
+        border-radius: 2px;
+        cursor: pointer;
+        transition: all 0.4s ease;
+      }
+      #open-btn:hover {
+        background: var(--rose);
+        color: #fff;
+        box-shadow: 0 8px 24px var(--shadow);
+      }
+      .scroll-cue {
+        margin-top: 1.6rem;
+        font-size: 0.65rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--ink);
+        opacity: 0;
+        transition: opacity 0.8s ease;
+      }
+      .scroll-cue.show {
+        opacity: 0.4;
+      }
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      /* ── LETTER ── */
+      #letter-section {
+        display: none;
+        position: relative;
+        z-index: 2;
+        padding: 4rem 1.5rem 5rem;
+      }
+      #letter-section.show {
+        display: block;
+        animation: fadeUp 1s ease;
+      }
+      .letter-card {
+        max-width: 640px;
+        margin: 0 auto;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 3px;
+        padding: clamp(2rem, 6vw, 4rem);
+        box-shadow: 0 20px 55px var(--shadow);
+        position: relative;
+      }
+      .letter-card::before {
+        content: "";
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        border: 1px solid var(--line);
+        pointer-events: none;
+      }
+      .letter-to {
+        font-family: "Cormorant Garamond", serif;
+        font-style: italic;
+        font-size: 1.45rem;
+        color: var(--rose-deep);
+        margin-bottom: 1.7rem;
+      }
+      .letter-body p {
+        font-size: 0.97rem;
+        margin-bottom: 1.2rem;
+        color: var(--ink);
+      }
+      .letter-body strong {
+        color: var(--rose-deep);
+        font-weight: 500;
+      }
+      .letter-sign {
+        margin-top: 2.2rem;
+        font-family: "Cormorant Garamond", serif;
+        font-style: italic;
+        font-size: 1.15rem;
+        color: var(--rose-deep);
+        text-align: right;
+      }
+
+      /* ── CLOSING ── */
+      #closing {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        padding: 0 1.5rem 6rem;
+        display: none;
+      }
+      #closing.show {
+        display: block;
+        animation: fadeUp 0.9s ease 0.2s backwards;
+      }
+      .closing-mark {
+        font-size: 1.1rem;
+        color: var(--gold);
+        margin-bottom: 1.1rem;
+        letter-spacing: 0.3em;
+      }
+      .closing-text {
+        font-family: "Cormorant Garamond", serif;
+        font-style: italic;
+        font-size: clamp(1.2rem, 3.6vw, 1.6rem);
+        color: var(--rose-deep);
+        max-width: 480px;
+        margin: 0 auto;
+        line-height: 1.6;
+      }
+      .closing-sub {
+        margin-top: 1.1rem;
+        font-size: 0.78rem;
+        color: var(--ink);
+        opacity: 0.5;
+      }
+
+      footer {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        padding: 2rem;
+        font-size: 0.62rem;
+        letter-spacing: 0.1em;
+        color: var(--ink);
+        opacity: 0.3;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="dust"></div>
+
+    <section id="hero">
+      <span class="eyebrow">Sebelum kamu pergi dari halaman ini</span>
+      <h1 class="hero-title">Untuk Kamu,</h1>
+      <p class="hero-sub">
+        Ini bukan tulisan marah. Tolong dibaca pelan-pelan, sampai habis.
+      </p>
+      <button id="open-btn" onclick="openLetter()">Baca Suratnya</button>
+      <div class="scroll-cue" id="scrollCue">tarik napas dulu</div>
+    </section>
+
+    <section id="letter-section">
+      <div class="letter-card">
+        <div class="letter-to">Untuk kamu,</div>
+        <div class="letter-body">
+          <p>
+            Aku mau mulai dari yang kemarin dulu. Waktu kamu tanya apa yang
+            mantan aku punya yang kamu nggak punya, dan aku jawab jujur — itu
+            bikin kamu sakit hati, dan kamu marah, sampai bawa-bawa janji dan
+            Tuhan segala. Aku ngerti kenapa itu nyakitin. Kamu nanya dengan
+            tulus, dan jawaban aku kedengarannya seperti aku
+            ngebanding-bandingin kamu.
+            <strong
+              >Itu bukan niat aku, tapi aku paham kalau itu yang kamu
+              rasain.</strong
+            >
+            Aku minta maaf soal itu — bukan soal jujurnya, tapi soal caranya
+            nyampe ke kamu.
+          </p>
+          <p>
+            akuuu minta maaff belomm bisa bujuukk kmuuu semuanyaa, belumm bisaa
+            validasiin emosii kmuu, maafff kalo akuuu salahh menyampaikann, but
+            as u knoww, kmuu itu org yangg akuu pilihh karna kmuu better than
+            her sayangg maaff kaloo cara aaku salahh yaa sayangg
+          </p>
+          <p>
+            Tapi aku juga mau jujur soal sesuatu yang udah lama aku pendam.
+            Setiap kali kita ada masalah, aku sering dengar aku dibilang kurang
+            usaha, kurang berjuang, kurang segalanya. Padahal aku udah coba
+            sekuat yang aku bisa — sampai titik aku berantem sama keluarga aku
+            sendiri, gara-gara keputusan yang aku ambil demi hubungan ini. Itu
+            bukan hal kecil buat aku. Tapi rasanya usaha itu nggak pernah cukup
+            keliatan, dan aku yang justru sering ngerasa jadi pihak yang selalu
+            salah.
+          </p>
+
+          <p>
+            Aku bener-bener capee, sayang. Bukan capee fisik doang — capee
+            ngerasa terus-menerus kurang di mata kamu, capee gak punya ruang
+            buat jadi capee, capee gak tau lagi harus usaha dengan cara apa lagi
+            yang bisa cukup.
+          </p>
+
+          <p>
+            Setelah dipikir dan dirasain berulang-ulang, aku ngerasa kita udah
+            nggak lagi cocok jalan bareng. Ini bukan keputusan yang aku ambil
+            karena satu hari yang buruk — ini karena pola yang udah lama aku
+            rasain, dan aku udah nggak punya lagi yang bisa aku kasih.
+          </p>
+
+          <p>
+            Aku nggak nulis ini buat nyalahin kamu. Aku cuma pengen kamu tau
+            alasan aku sejujur-jujurnya, karena kamu berhak tau, sama kayak aku
+            berhak jujur soal apa yang aku rasain.
+          </p>
+
+          <p>
+            Makasih buat semua waktu yang udah kita lewatin. Aku harap kamu
+            baik-baik aja, dan nemu apa yang kamu cari — dengan atau tanpa aku
+            di dalamnya.
+          </p>
+
+          <p>
+            aku bilangg inii semuaa bukann mauu mojokinn kmuu, tapii akuu mauu
+            kmu bahagiaa yaa sayangg abiss inii, dann nemu coowoo yangg bikinn
+            kmuu bahagiaaa, u desserve it babeee , maaff karnaa inii kitaaa
+            gabisaa ketemuu harii inii, maaff yaa sayaangg, akuu izinn siapp
+            siappp dluu sayangg, if u want, kita bisa ketemuu terakhir untuk
+            hari ini
+          </p>
+        </div>
+        <div class="letter-sign">
+          i lovee you, i know ur tired, akuu mauu setelahh ini bahagiaa yaaa
+        </div>
+      </div>
+    </section>
+
+    <section id="closing">
+      <div class="closing-mark">· · ·</div>
+      <p class="closing-text">
+        "makasih yaa syangg pernahh jadi rumah akuu. Semoga kamu baik-baik saja."
+      </p>
+      <p class="closing-sub">— selamat jalan, dari aku</p>
+    </section>
+
+    <footer>DITULIS DENGAN JUJUR, BUKAN DENGAN MARAH</footer>
+
+    <script>
+      function openLetter() {
+        document.getElementById("scrollCue").classList.add("show");
+        document.getElementById("letter-section").classList.add("show");
+        document.getElementById("closing").classList.add("show");
+        setTimeout(() => {
+          document
+            .getElementById("letter-section")
+            .scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 350);
+      }
+
+      function initDust() {
+        const wrap = document.getElementById("dust");
+        for (let i = 0; i < 14; i++) {
+          const p = document.createElement("div");
+          p.className = "mote";
+          const s = 2 + Math.random() * 3;
+          p.style.width = s + "px";
+          p.style.height = s + "px";
+          p.style.left = Math.random() * 100 + "%";
+          p.style.animationDuration = 14 + Math.random() * 12 + "s";
+          p.style.animationDelay = Math.random() * 14 + "s";
+          wrap.appendChild(p);
+        }
+      }
+      initDust();
+    </script>
+  </body>
+</html>
